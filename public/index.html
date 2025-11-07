@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleAI - Your Personal Fashion Stylist</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="logo">StyleAI</h1>
+      <p class="tagline">Your Personal AI Fashion & Outfit Stylist</p>
+    </header>
+
+    <!-- AUTH -->
+    <div id="authPage" class="page active">
+      <div class="auth-card" id="signupCard" style="display:block;">
+        <h2>Sign Up</h2>
+        <input type="text" id="signupUsername" class="auth-input" placeholder="Create username">
+        <input type="password" id="signupPassword" class="auth-input" placeholder="Create password">
+        <button class="auth-btn" onclick="signupUser()">Sign Up</button>
+        <div class="switch-link" onclick="showLogin()">Already have an account? Login</div>
+      </div>
+
+      <div class="auth-card" id="loginCard" style="display:none;">
+        <h2>Login</h2>
+        <input type="text" id="loginUsername" class="auth-input" placeholder="Enter username">
+        <input type="password" id="loginPassword" class="auth-input" placeholder="Enter password">
+        <button class="auth-btn" onclick="loginUser()">Login</button>
+        <div class="switch-link" onclick="showSignup()">Don't have an account? Sign Up</div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div id="mainPage" class="page">
+      <div class="user-header">
+        <div class="welcome-text">
+          👋 Welcome, <span id="loggedUsername"></span>!
+        </div>
+        <button class="logout-btn" onclick="logoutUser()">
+          🚪 Logout
+        </button>
+      </div>
+
+      <div class="main-card">
+        <div class="upload-section">
+          <h2 class="section-title">Upload Your Photo</h2>
+          <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+            <span class="upload-icon">📸</span>
+            <div class="upload-text">Click to upload or drag & drop</div>
+            <div class="upload-subtext">Support JPG, PNG, WEBP (Max 10MB)</div>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)">
+          <div>
+            <!-- <button class="camera-btn" onclick="openCamera()">📷 Use Camera</button> -->
+            <button class="camera-btn" onclick="document.getElementById('fileInput').click()">🖼 Upload Image</button>
+          </div>
+          <div class="preview-container">
+            <img id="imagePreview" class="image-preview" alt="Preview">
+          </div>
+          <button class="analyze-btn" onclick="analyzeStyle()" id="analyzeBtn" style="display:none;">
+            ✨ Analyze My Style
+          </button>
+        </div>
+
+        <div class="loading" id="loadingSection">
+          <div class="spinner"></div>
+          <p>Analyzing your style... Please wait!</p>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+          <h2 class="section-title">Your Personalized Style Analysis</h2>
+          <div id="colorAnalysis">
+            <h3 style="text-align:center;margin-bottom:20px;">💫 Your Perfect Color Palette</h3>
+            <div class="color-palette" id="colorPalette"></div>
+          </div>
+          <div id="outfitRecommendations">
+            <h3 style="text-align:center;margin-bottom:20px;">👗 Recommended Outfits & Jewelry</h3>
+            <div class="recommendations" id="recommendationsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">🎨</div>
+          <h3>Color Analysis</h3>
+          <p>AI-powered color matching based on your skin tone and features</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">👕</div>
+          <h3>Style Recommendations</h3>
+          <p>Personalized outfit suggestions that complement your body type</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Results</h3>
+          <p>Get your fashion analysis in seconds with advanced AI technology</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💝</div>
+          <h3>Personal Stylist</h3>
+          <p>24/7 fashion advice tailored to your unique style preferences</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
